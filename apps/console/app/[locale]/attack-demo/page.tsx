@@ -13,8 +13,11 @@ export default function Attack({ params }: { params: Promise<{ locale: string }>
     <p>{t(locale, "attack_line")}</p>
     <button onClick={() => get("/api/attack").then(setA)}>{t(locale, "run")}</button>
     {a && (<div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}>
-      <div className="card"><h2>AMANA</h2>{a.attempts.map(([n, r]) => <p key={n}><code dir="ltr">{n}</code>: <span className="badge">{t(locale, "rejected")}</span> <span className="muted" dir="ltr">{r.replace("rejected:", "")}</span></p>)}
-        <p>{t(locale, "amana_leaks")}: <strong>{t(locale, "nothing")}</strong></p></div>
+      <div className="card"><h2>AMANA</h2>{a.attempts.map(([n, r]) => {
+          const blocked = r.startsWith("rejected:");  // show what the backend returned, never assume
+          return <p key={n}><code dir="ltr">{n}</code>: <span className={blocked ? "badge ok" : "badge warn"}>{t(locale, blocked ? "rejected" : "accepted")}</span> <span className="muted" dir="ltr">{blocked ? r.slice("rejected:".length) : r}</span></p>;
+        })}
+        <p>{t(locale, "amana_leaks")}: <strong dir={a.amana_leaks.length ? "ltr" : undefined}>{a.amana_leaks.length ? a.amana_leaks.join(", ") : t(locale, "nothing")}</strong></p></div>
       <div className="card"><h2>SHA-256</h2><p>{t(locale, "plain")}:</p><p dir="ltr"><strong>{a.plain_hash_matching_leaks.join(", ")}</strong></p></div></div>)}
   </>);
 }

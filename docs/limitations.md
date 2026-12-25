@@ -38,7 +38,10 @@ against the real relay and the local AI:
   and renews them by signing in again, instead of failing; a partner with old codes gets a clear message.
 - **Containers and deploy files**: Dockerfiles for every service, `docker-compose.stack.yml` for the whole
   demo, an Azure Container Apps template limited to UAE regions, and a manual deploy workflow
-  (`docs/deployment-guide.md`). Not deployed.
+  (`docs/deployment-guide.md`). **Deployed** to Azure Container Apps in UAE North on 14 Nov 2026: wallet,
+  console and relay are public; the demo API and token service are internal; national keys load from Key Vault.
+  `scripts/e2e.mjs` passes against the live wallet (both phones "shared", HBB only revealed, 7.1 s, no gene
+  name sent to the API).
 - **Load test** (`loadtest/`, results in `loadtest/results.json`): national token service and relay on
   one 10-core laptop (`docs/evaluation-report.md`).
 - **UAE rules map** (`docs/compliance.md`) and an automated accessibility check (`scripts/a11y.mjs`).
@@ -67,9 +70,12 @@ suite (57).
   only).
 - **Study not run**: no real participants yet (`docs/study-kit.md`). The dashboard's "synthetic" source
   is made-up data with an assumed effect, only to show the pipeline.
-- **Azure:** nothing deployed (student credit conserved); no Key Vault. The AI runs locally (Ollama).
+- **Azure:** deployed, but no cloud database: the live demo API keeps its data in memory, so a restart
+  resets consents, cases and the audit log. No local AI model in Azure (`AMANA_LLM_URL` is empty), so live
+  counsellor drafts use the fixed rules. Apps scale to zero, so the first request after a quiet spell is slow
+  (about 15–20 s). No alerting, backups or custom domain yet.
 - **Human work not done:** clinical advisors, native-speaker review of Arabic (`docs/review-packet.md`),
-  user test, two-reviewer red-team review, video, deck.
+  user test, two-reviewer red-team review.
 - Demo API keeps everything in memory (restart resets it); counsellor sign-in is a mock selector.
 - The partner check cannot stop a person from running many checks with different partners over time;
   each session answers one count and one reveal request, and only within that session.

@@ -30,7 +30,7 @@
 
 **Known gaps:**
 - Count-only PSI lets the client choose its own input, so within one session a partner could submit only one of the genes it carries and learn whether that one is shared. One request per session and in-person pairing limit this; a malicious-secure protocol would close it.
-- The national key loads from Key Vault in the deploy template (`infra/azure/main.bicep`), but no Azure deploy has run; locally it is a key file.
+- The national key loads from Key Vault in the live Azure deployment (UAE North); locally it is a key file. The live demo API keeps consents and the audit log in memory, so a restart clears them.
 - Each token-service copy counts its own per-lab rate limit, so N copies allow N × the limit.
 - Mock sign-in lets anyone pick any demo persona (a real national-ID provider replaces it). The console's counsellor selector is also a mock.
 - The demo API trusts the person's statement of their programme result when they share it with a counsellor (it is lab-signed on the phone, but the phone does not send the signed credential, to avoid sending genes). The counsellor confirms it in the session.

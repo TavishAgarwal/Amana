@@ -5,7 +5,7 @@ Built for the Future Health Digital Innovation Challenge, Abu Dhabi: challenge F
 
 AMANA (Arabic for "trust") lets two people learn only one thing: **whether they share a change in the same gene**. Neither of them, their families, nor the AMANA operator sees the other person's carrier results. It then explains the result in plain Arabic or English, checks that it was understood, and connects the couple to a counsellor.
 
-> **Status: prototype.** Synthetic data only. Not deployed, not a medical device, and the condition cards are still waiting for clinical review. [`docs/limitations.md`](docs/limitations.md) lists what is and is not built.
+> **Status: prototype.** Synthetic data only. Live on Azure UAE North (wallet: https://amana-wallet.blueocean-0620c08d.uaenorth.azurecontainerapps.io/en/welcome), not a medical device, and the condition cards are still waiting for clinical review. [`docs/limitations.md`](docs/limitations.md) lists what is and is not built.
 
 ## What it does
 
@@ -80,7 +80,7 @@ Other ways to run it:
 
 - **Whole demo in containers:** `pnpm stack` (wallet http://localhost:3030, console http://localhost:3031).
 - **Two real phones on the same Wi-Fi:** `pnpm two-phones` (HTTPS and `wss://` on their own ports; see [`docs/lan-testing.md`](docs/lan-testing.md)).
-- **Azure UAE North:** [`docs/deployment-guide.md`](docs/deployment-guide.md) (not deployed yet).
+- **Azure UAE North (live since 14 Nov 2026):** wallet https://amana-wallet.blueocean-0620c08d.uaenorth.azurecontainerapps.io/en/welcome, console https://amana-console.blueocean-0620c08d.uaenorth.azurecontainerapps.io/en/queue. The apps sleep when idle, so the first page can take about 20 s. How it was deployed: [`docs/deployment-guide.md`](docs/deployment-guide.md).
 
 Checks that need the app running (for example `pnpm stack`): `pnpm e2e` (two browsers do the full couple check) and `pnpm a11y` (axe-core on every screen, English and Arabic, light and dark). Both take the wallet address as an argument, for example `node scripts/e2e.mjs http://localhost:3010`. Server load test: `pnpm load` (results in `loadtest/results.json`).
 

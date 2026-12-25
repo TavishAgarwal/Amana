@@ -95,11 +95,15 @@ resource acrRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   }
 }
 
-resource env 'Microsoft.App/managedEnvironments@2024-03-01' = {
+resource env 'Microsoft.App/managedEnvironments@2026-07-01' = {
   name: '${prefix}-env'
   location: location
   tags: tags
   properties: {
+    // Without this Azure may create an "Express" environment, which has no Key Vault secret
+    // references and no app-to-app names (http://amana-api would not resolve).
+    environmentMode: 'WorkloadProfiles'
+    workloadProfiles: [{ name: 'Consumption', workloadProfileType: 'Consumption' }]
     appLogsConfiguration: {
       destination: 'log-analytics'
       logAnalyticsConfiguration: {

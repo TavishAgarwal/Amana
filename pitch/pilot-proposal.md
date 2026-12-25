@@ -80,6 +80,7 @@ fee, `docs/commercial-case.md` §4), then the UAE-wide programme, then other cou
 packs (`packs/`).
 
 ## Current state (honest)
-Working prototype with tests, on-device answers and a measured load test (`loadtest/results.json`).
-**Not yet done:** deployment, user testing, clinician review of cards, native-speaker review of Arabic,
+Working prototype with tests, on-device answers and a measured load test (`loadtest/results.json`),
+live on Azure UAE North since 14 Nov 2026.
+**Not yet done:** a cloud database for the live demo, user testing, clinician review of cards, native-speaker review of Arabic,
 an independent red-team review. See `docs/limitations.md`.

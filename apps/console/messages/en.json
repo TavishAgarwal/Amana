@@ -36,6 +36,7 @@
  "plain": "Plain hash matching reveals",
  "nothing": "nothing",
  "rejected": "Rejected",
+ "accepted": "Accepted: not blocked",
  "nav_queue": "Queue",
  "nav_dash": "Dashboard",
  "nav_attack": "Attack demo",

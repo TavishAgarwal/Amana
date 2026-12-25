@@ -1,8 +1,13 @@
 # AMANA: Deployment guide
 
-> **Status (10 Nov 2026):** the container images build and run locally (`docker-compose.stack.yml`), and
-> the Azure template passes `az bicep build`. **Nothing is deployed to Azure** (student credit kept for
-> later). The first real deploy will need small fixes; treat this as a tested plan, not a proven one.
+> **Status (14 Nov 2026):** deployed to Azure Container Apps in **UAE North** (resource group `amana-rg`).
+> Public: wallet https://amana-wallet.blueocean-0620c08d.uaenorth.azurecontainerapps.io/en/welcome, console https://amana-console.blueocean-0620c08d.uaenorth.azurecontainerapps.io/en/queue, relay `wss://amana-relay.blueocean-0620c08d.uaenorth.azurecontainerapps.io`.
+> Internal only: `amana-api`, `amana-token`. National keys and the lab registry load from Key Vault.
+> `node scripts/e2e.mjs <wallet url>` passes against the live wallet.
+> **17 Nov 2026:** wallet and console redeployed as images `945a94f-2` (built locally with Docker for linux/amd64:
+> this subscription does not allow ACR Tasks). They add "What this means", the options and the next steps on every
+> result, and the reviewer walkthrough at `/en/walkthrough`. `node scripts/walkthrough.mjs <wallet url> <console url>`
+> passes against the live apps.
 
 ## 1. Run the whole stack locally in containers
 ```bash
@@ -70,7 +75,7 @@ number of copies, or move the limiter to a shared store.
 | `AMANA_API`, `NEXT_PUBLIC_RELAY_URL` | wallet, console (build time) | API address and relay address |
 
 ## 6. Not done
-- No Azure deploy has run; Key Vault, registry and identity wiring are untested in a real tenant.
+- The live API has no AI model (`AMANA_LLM_URL` empty): counsellor drafts use the fixed rules.
 - The demo API keeps state in memory; the consent ledger's Postgres store exists
   (`consent_ledger.core.PostgresStore`) but the demo API does not use it yet.
 - No backup plan for Postgres, no alerting rules, no custom domain or certificate.
